@@ -1,0 +1,6 @@
+*
+!studplan/
+!studplan/**
+!requirements.txt
+**/__pycache__/
+**/*.pyc

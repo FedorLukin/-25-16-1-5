@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StudPlan</title>
+    <link rel="icon" href="/logo.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div id="shade" data-action="sidebar"></div>
+    <aside>
+      <a class="brand" href="/" data-page="tasks"
+        ><img alt="" src="/logo.svg" width="36" height="36" />StudPlan</a
+      >
+      <nav id="nav" aria-label="Основное меню"></nav>
+      <section class="subject-list">
+        <button id="subject-toggle" data-action="subjects" aria-expanded="true">
+          Предметы <i data-icon="chevron-down"></i>
+        </button>
+        <div id="subjects"></div>
+      </section>
+      <div class="foot">
+        <section class="timer">
+          <div><i data-icon="timer"></i> Фокус-таймер</div>
+          <div>
+            <strong id="time">25:00</strong>
+            <button data-action="reset" title="Сбросить таймер"><i data-icon="rotate-ccw"></i></button>
+            <button data-action="timer" id="start" title="Запустить таймер"><i data-icon="play"></i></button>
+          </div>
+        </section>
+        <button data-action="settings" class="nav-link"><i data-icon="settings"></i>Настройки</button>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header>
+        <button data-action="sidebar" class="mobile icon-btn" title="Меню"><i data-icon="menu"></i></button>
+        <label class="search">
+          <i data-icon="search"></i>
+          <input
+            id="query"
+            placeholder="Поиск задач"
+            aria-label="Поиск по названию"
+            maxlength="160"
+            autocomplete="off"
+          />
+          <kbd>Ctrl K</kbd>
+          <button data-action="clear-search" title="Очистить поиск" hidden><i data-icon="x"></i></button>
+        </label>
+        <button id="theme" class="icon-btn" data-action="theme" title="Сменить тему">
+          <i data-icon="moon"></i>
+        </button>
+        <button id="bell" class="icon-btn" data-action="notifications" title="Напоминания">
+          <i data-icon="bell"></i>
+        </button>
+        <button id="profile" data-action="settings" title="Профиль">
+          <span id="avatar"></span><span id="name"></span><i data-icon="chevron-down"></i>
+        </button>
+      </header>
+      <main>
+        <section id="banner"></section>
+        <section id="content" aria-label="Рабочая область"><div class="empty">Загрузка…</div></section>
+      </main>
+    </div>
+    <dialog id="modal" aria-labelledby="modal-heading"></dialog>
+    <div id="popup" hidden></div>
+    <div id="notice" role="status" hidden></div>
+  </body>
+</html>

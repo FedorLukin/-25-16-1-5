@@ -1,0 +1,7 @@
+services:
+  studplan:
+    build:
+      secrets: [pip_ca]
+secrets:
+  pip_ca:
+    file: /etc/ssl/certs/ca-certificates.crt

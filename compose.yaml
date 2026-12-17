@@ -1,0 +1,11 @@
+name: studplan
+services:
+  studplan:
+    build: .
+    ports:
+      - "127.0.0.1:${STUDPLAN_PORT:-8000}:8000"
+    volumes:
+      - tasks:/data
+    restart: unless-stopped
+volumes:
+  tasks:
